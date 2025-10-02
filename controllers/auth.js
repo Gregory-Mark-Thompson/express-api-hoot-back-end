@@ -26,7 +26,14 @@ router.post('/sign-up', async (req, res) => {
     const token = jwt.sign({ payload }, process.env.JWT_SECRET)
 
     // Send the token instead of the user
-    res.status(201).json({ token })
+    res.status(201).json({
+            user: {
+        username: user.username,
+        _id: user._id,
+        __v: user.__v
+      },
+      token
+    })
   } catch (err) {
     res.status(400).json({ err: err.message })
   }
@@ -59,4 +66,4 @@ router.post('/sign-in', async (req, res) => {
   }
 });
 
-module.exports = router
+module.exports = router;
